@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Color Palette */
+  --color-royal-blue: #172B4D;
+  --color-royal-blue-light: #243E6B;
+  --color-royal-blue-dark: #0F1D35;
+  --color-golden: #D4A64A;
+  --color-golden-light: #E2BE70;
+  --color-golden-dark: #B58A32;
+  --color-light-grey: #F3F5F8;
+  --color-dark-black: #222222;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-dark-black);
+    background-color: var(--color-light-grey);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+}

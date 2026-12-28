@@ -52,7 +52,7 @@ export default function Navbar() {
           <img
             src="/images/footwear.jpg"
             alt="Footwear World Logo"
-            className="mx-auto flex min-h-20 max-w-30 items-center justify-between px-1 sm:px-1 lg:px-1">
+            className="mx-auto flex min-h-13 max-w-30 items-center justify-between px-1 sm:px-1 lg:px-1">
           </img>
         </Link>
 

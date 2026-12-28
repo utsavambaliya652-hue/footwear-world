@@ -128,7 +128,7 @@ export default function CategoryShowcaseLayout({
 
       <main className="flex-1 bg-white">
         {/* Category Hero Banner */}
-        <section className="relative overflow-hidden bg-[#192F50] text-white">
+        <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#192F50] text-white sm:min-h-[300px]">
           <img
             src={bannerImage}
             alt={title}
@@ -136,7 +136,7 @@ export default function CategoryShowcaseLayout({
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#102038]/95 via-[#192F50]/88 to-[#192F50]/65" />
 
-          <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
+          <div className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}

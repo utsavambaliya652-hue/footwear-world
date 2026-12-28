@@ -103,17 +103,11 @@ export default function Footer() {
           {/* Brand About */}
           <div>
             <Link to={ROUTES.HOME} className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-golden text-royal-blue">
-                <Footprints className="h-5 w-5" strokeWidth={2.2} />
-              </span>
-              <div className="leading-none">
-                <span className="block font-display text-lg font-bold tracking-wider text-white">
-                  FOOTWEAR
-                </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-golden">
-                  World
-                </span>
-              </div>
+              <img
+                src="/images/footwear.jpg"
+                className="mx-auto flex min-h-20 max-w-30 items-center justify-between px-1 sm:px-1 lg:px-1">
+              </img>
+
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-white/75">
               Crafting timeless comfort and elevated everyday style. From tailored

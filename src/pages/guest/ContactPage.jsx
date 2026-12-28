@@ -8,11 +8,11 @@ import {
   MapPin,
   Phone,
   Send,
-  Sparkles,
+  // Sparkles,
 } from 'lucide-react'
 import Navbar from '../../components/layout/Navbar'
 import Footer from '../../components/layout/Footer'
-import { isNonEmpty, isValidEmail } from '../../utils/validators'
+import { isNonEmpty } from '../../utils/validators'
 import { ROUTES } from '../../routes/routePaths'
 
 const CONTACT_CARDS = [
@@ -92,9 +92,12 @@ const SOCIAL_LINKS = [
   { label: 'YouTube', handle: 'Footwear World TV', icon: YoutubeIcon, href: 'https://youtube.com' },
 ]
 
+// Replace with your business WhatsApp number (country code + number, digits only)
+const BUSINESS_WHATSAPP_NUMBER = '919876543210'
+
 const INITIAL_FORM = {
   name: '',
-  email: '',
+  whatsapp: '',
   phone: '',
   subject: 'General Inquiry',
   message: '',
@@ -118,8 +121,9 @@ export default function ContactPage() {
     if (!isNonEmpty(formData.name)) {
       nextErrors.name = 'Please enter your full name.'
     }
-    if (!isValidEmail(formData.email)) {
-      nextErrors.email = 'Please enter a valid email address.'
+    const whatsappDigits = formData.whatsapp.replace(/\D/g, '')
+    if (!isNonEmpty(formData.whatsapp) || whatsappDigits.length < 10 || whatsappDigits.length > 15) {
+      nextErrors.whatsapp = 'Please enter a valid WhatsApp number (10–15 digits).'
     }
     if (!isNonEmpty(formData.message) || formData.message.trim().length < 10) {
       nextErrors.message = 'Please enter a message (at least 10 characters).'
@@ -135,6 +139,19 @@ export default function ContactPage() {
       return
     }
     setErrors({})
+
+    const whatsappMessage = [
+      'Hello Footwear World! I would like to get in touch:',
+      '',
+      `Customer Name: ${formData.name.trim()}`,
+      `WhatsApp Number: ${formData.whatsapp.trim()}`,
+      `Phone Number: ${formData.phone.trim() || 'Not provided'}`,
+      `Subject: ${formData.subject}`,
+      `Customer Message: ${formData.message.trim()}`,
+    ].join('\n')
+
+    const whatsappUrl = `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
     setSubmitted(true)
   }
 
@@ -179,7 +196,7 @@ export default function ContactPage() {
               </nav>
 
               <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-golden/40 bg-royal-blue-dark/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-golden backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5" />
+                {/* <Sparkles className="h-3.5 w-3.5" /> */}
                 We&apos;re Here To Help
               </p>
 
@@ -269,13 +286,12 @@ export default function ContactPage() {
                       <CheckCircle2 className="h-7 w-7" />
                     </div>
                     <h3 className="mt-4 font-display text-2xl font-bold text-royal-blue">
-                      Message Sent!
+                      Opening WhatsApp!
                     </h3>
                     <p className="mx-auto mt-2 max-w-md text-sm text-gray-600">
-                      Thank you, <strong>{formData.name}</strong>. We received
-                      your message regarding{' '}
-                      <strong>{formData.subject}</strong> and will reply to{' '}
-                      <strong>{formData.email}</strong> within 24 business hours.
+                      Thank you, <strong>{formData.name}</strong>. Your message
+                      regarding <strong>{formData.subject}</strong> has been
+                      prepared for WhatsApp ({formData.whatsapp}).
                     </p>
                     <button
                       type="button"
@@ -302,11 +318,10 @@ export default function ContactPage() {
                           value={formData.name}
                           onChange={handleChange}
                           placeholder="e.g. Alex Morgan"
-                          className={`w-full rounded-xl border bg-light-grey px-4 py-3 text-sm text-dark-black placeholder:text-gray-400 transition-colors focus:bg-white focus:outline-none ${
-                            errors.name
-                              ? 'border-red-400 focus:border-red-500'
-                              : 'border-gray-200 focus:border-royal-blue'
-                          }`}
+                          className={`w-full rounded-xl border bg-light-grey px-4 py-3 text-sm text-dark-black placeholder:text-gray-400 transition-colors focus:bg-white focus:outline-none ${errors.name
+                            ? 'border-red-400 focus:border-red-500'
+                            : 'border-gray-200 focus:border-royal-blue'
+                            }`}
                         />
                         {errors.name && (
                           <p className="mt-1.5 text-xs font-medium text-red-600">
@@ -317,27 +332,26 @@ export default function ContactPage() {
 
                       <div>
                         <label
-                          htmlFor="email"
+                          htmlFor="whatsapp"
                           className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-royal-blue"
                         >
-                          Email Address *
+                          WhatsApp Number *
                         </label>
                         <input
-                          id="email"
-                          name="email"
-                          type="email"
-                          value={formData.email}
+                          id="whatsapp"
+                          name="whatsapp"
+                          type="tel"
+                          value={formData.whatsapp}
                           onChange={handleChange}
-                          placeholder="you@example.com"
-                          className={`w-full rounded-xl border bg-light-grey px-4 py-3 text-sm text-dark-black placeholder:text-gray-400 transition-colors focus:bg-white focus:outline-none ${
-                            errors.email
-                              ? 'border-red-400 focus:border-red-500'
-                              : 'border-gray-200 focus:border-royal-blue'
-                          }`}
+                          placeholder="+91 98765 43210"
+                          className={`w-full rounded-xl border bg-light-grey px-4 py-3 text-sm text-dark-black placeholder:text-gray-400 transition-colors focus:bg-white focus:outline-none ${errors.whatsapp
+                            ? 'border-red-400 focus:border-red-500'
+                            : 'border-gray-200 focus:border-royal-blue'
+                            }`}
                         />
-                        {errors.email && (
+                        {errors.whatsapp && (
                           <p className="mt-1.5 text-xs font-medium text-red-600">
-                            {errors.email}
+                            {errors.whatsapp}
                           </p>
                         )}
                       </div>
@@ -399,11 +413,10 @@ export default function ContactPage() {
                         value={formData.message}
                         onChange={handleChange}
                         placeholder="Tell us how we can assist you..."
-                        className={`w-full resize-y rounded-xl border bg-light-grey px-4 py-3 text-sm text-dark-black placeholder:text-gray-400 transition-colors focus:bg-white focus:outline-none ${
-                          errors.message
-                            ? 'border-red-400 focus:border-red-500'
-                            : 'border-gray-200 focus:border-royal-blue'
-                        }`}
+                        className={`w-full resize-y rounded-xl border bg-light-grey px-4 py-3 text-sm text-dark-black placeholder:text-gray-400 transition-colors focus:bg-white focus:outline-none ${errors.message
+                          ? 'border-red-400 focus:border-red-500'
+                          : 'border-gray-200 focus:border-royal-blue'
+                          }`}
                       />
                       {errors.message && (
                         <p className="mt-1.5 text-xs font-medium text-red-600">

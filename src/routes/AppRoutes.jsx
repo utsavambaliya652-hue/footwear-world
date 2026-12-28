@@ -1,10 +1,18 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ROUTES } from './routePaths'
-import { AdminProtectedRoute, UserProtectedRoute } from './ProtectedRoute'
+import { AdminProtectedRoute } from './ProtectedRoute'
 import HomePage from '../pages/guest/HomePage'
 import AboutPage from '../pages/guest/AboutPage'
 import ProductsPage from '../pages/guest/ProductsPage'
+import MensFootwearPage from '../pages/guest/MensFootwearPage'
+import WomensFootwearPage from '../pages/guest/WomensFootwearPage'
+import KidsFootwearPage from '../pages/guest/KidsFootwearPage'
+import SportsFootwearPage from '../pages/guest/SportsFootwearPage'
+import SandalsPage from '../pages/guest/SandalsPage'
+import ProductDetailsPage from '../pages/guest/ProductDetailsPage'
 import ContactPage from '../pages/guest/ContactPage'
+import WishlistPage from '../pages/user/WishlistPage'
+import CartPage from '../pages/user/CartPage'
 
 /**
  * Placeholder route element until individual pages are built and approved.
@@ -33,22 +41,22 @@ export default function AppRoutes() {
       <Route path={ROUTES.HOME} element={<HomePage />} />
       <Route path={ROUTES.ABOUT} element={<AboutPage />} />
       <Route path={ROUTES.PRODUCTS} element={<ProductsPage />} />
-      <Route path={ROUTES.PRODUCT_DETAILS} element={<RoutePlaceholder label="Product Details (Pending)" />} />
+      <Route path={ROUTES.CATEGORY_MENS} element={<MensFootwearPage />} />
+      <Route path={ROUTES.CATEGORY_WOMENS} element={<WomensFootwearPage />} />
+      <Route path={ROUTES.CATEGORY_KIDS} element={<KidsFootwearPage />} />
+      <Route path={ROUTES.CATEGORY_SPORTS} element={<SportsFootwearPage />} />
+      <Route path={ROUTES.CATEGORY_SANDALS} element={<SandalsPage />} />
+      <Route path={ROUTES.PRODUCT_DETAILS} element={<ProductDetailsPage />} />
       <Route path={ROUTES.CONTACT} element={<ContactPage />} />
 
       {/* Auth Routes */}
-      <Route path={ROUTES.LOGIN} element={<RoutePlaceholder label="User Login (Pending)" />} />
-      <Route path={ROUTES.REGISTER} element={<RoutePlaceholder label="User Registration (Pending)" />} />
       <Route path={ROUTES.ADMIN_LOGIN} element={<RoutePlaceholder label="Admin Login (Pending)" />} />
 
-      {/* User Protected Routes */}
-      <Route element={<UserProtectedRoute />}>
-        <Route path={ROUTES.USER_PROFILE} element={<RoutePlaceholder label="User Profile (Pending)" />} />
-        <Route path={ROUTES.CART} element={<RoutePlaceholder label="Shopping Cart (Pending)" />} />
-        <Route path={ROUTES.WISHLIST} element={<RoutePlaceholder label="Wishlist (Pending)" />} />
-        <Route path={ROUTES.CHECKOUT} element={<RoutePlaceholder label="Checkout & Payment (Pending)" />} />
-        <Route path={ROUTES.MY_ORDERS} element={<RoutePlaceholder label="My Orders (Pending)" />} />
-      </Route>
+      {/* User Panel Routes */}
+      <Route path={ROUTES.CART} element={<CartPage />} />
+      <Route path={ROUTES.WISHLIST} element={<WishlistPage />} />
+      <Route path={ROUTES.CHECKOUT} element={<RoutePlaceholder label="Checkout & Payment (Pending)" />} />
+      <Route path={ROUTES.MY_ORDERS} element={<RoutePlaceholder label="My Orders (Pending)" />} />
 
       {/* Admin Protected Routes */}
       <Route element={<AdminProtectedRoute />}>

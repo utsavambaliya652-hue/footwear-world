@@ -6,38 +6,31 @@ import {
   RotateCcw,
   Search,
   SlidersHorizontal,
-  Sparkles,
+  // Sparkles,
   X,
 } from 'lucide-react'
 import Navbar from '../../components/layout/Navbar'
 import Footer from '../../components/layout/Footer'
 import ProductCard from '../../components/product/ProductCard'
-import {
-  BEST_SELLERS,
-  FEATURED_PRODUCTS,
-  NEW_ARRIVALS,
-} from '../../data/homeData'
+import { ALL_CATEGORY_PRODUCTS } from '../../data/categoryCatalog'
 import { ROUTES } from '../../routes/routePaths'
 
-const ALL_PRODUCTS = [
-  ...FEATURED_PRODUCTS.map((p) => ({ ...p, collection: 'featured' })),
-  ...NEW_ARRIVALS.map((p) => ({ ...p, collection: 'new' })),
-  ...BEST_SELLERS.map((p) => ({ ...p, collection: 'bestseller' })),
-]
+const ALL_PRODUCTS = ALL_CATEGORY_PRODUCTS
 
 const CATEGORY_OPTIONS = [
   { value: 'all', label: 'All Footwear' },
   { value: 'mens', label: "Men's" },
   { value: 'womens', label: "Women's" },
   { value: 'kids', label: 'Kids' },
+  { value: 'sports', label: 'Sports' },
   { value: 'sandals', label: 'Sandals' },
 ]
 
 const PRICE_OPTIONS = [
   { value: 'all', label: 'All Prices' },
-  { value: 'under-80', label: 'Under $80' },
-  { value: '80-130', label: '$80 – $130' },
-  { value: 'over-130', label: 'Over $130' },
+  { value: 'under-1800', label: 'Under ₹1,800' },
+  { value: '1800-3000', label: '₹1,800 – ₹3,000' },
+  { value: 'over-3000', label: 'Over ₹3,000' },
 ]
 
 const SORT_OPTIONS = [
@@ -55,11 +48,24 @@ export default function ProductsPage() {
     ? rawCategory
     : 'all'
 
+  const [selectedSubcategory, setSelectedSubcategory] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [priceRange, setPriceRange] = useState('all')
   const [sortBy, setSortBy] = useState('featured')
 
+  const subcategoryOptions = useMemo(() => {
+    if (selectedCategory === 'all') return []
+    const set = new Set()
+    ALL_PRODUCTS.forEach((p) => {
+      if (p.category === selectedCategory && p.subcategory) {
+        set.add(p.subcategory)
+      }
+    })
+    return Array.from(set)
+  }, [selectedCategory])
+
   const handleCategoryChange = (value) => {
+    setSelectedSubcategory('All')
     const next = new URLSearchParams(searchParams)
     if (value === 'all') {
       next.delete('category')
@@ -70,6 +76,7 @@ export default function ProductsPage() {
   }
 
   const handleResetFilters = () => {
+    setSelectedSubcategory('All')
     setSearchQuery('')
     setPriceRange('all')
     setSortBy('featured')
@@ -85,22 +92,31 @@ export default function ProductsPage() {
       if (selectedCategory !== 'all' && product.category !== selectedCategory) {
         return false
       }
-      if (query) {
-        const matchesName = product.name.toLowerCase().includes(query)
-        const matchesCategory = product.categoryLabel
-          .toLowerCase()
-          .includes(query)
-        const matchesBadge = (product.badge || '').toLowerCase().includes(query)
-        if (!matchesName && !matchesCategory && !matchesBadge) return false
-      }
-      if (priceRange === 'under-80' && product.price >= 80) return false
       if (
-        priceRange === '80-130' &&
-        (product.price < 80 || product.price > 130)
+        selectedCategory !== 'all' &&
+        selectedSubcategory !== 'All' &&
+        product.subcategory !== selectedSubcategory
       ) {
         return false
       }
-      if (priceRange === 'over-130' && product.price <= 130) return false
+      if (query) {
+        const matchesName = product.name.toLowerCase().includes(query)
+        const matchesCategory = (product.categoryLabel || '')
+          .toLowerCase()
+          .includes(query)
+        const matchesSubcategory = (product.subcategory || '')
+          .toLowerCase()
+          .includes(query)
+        if (!matchesName && !matchesCategory && !matchesSubcategory) return false
+      }
+      if (priceRange === 'under-1800' && product.price >= 1800) return false
+      if (
+        priceRange === '1800-3000' &&
+        (product.price < 1800 || product.price > 3000)
+      ) {
+        return false
+      }
+      if (priceRange === 'over-3000' && product.price <= 3000) return false
       return true
     })
 
@@ -112,10 +128,10 @@ export default function ProductsPage() {
     } else if (sortBy === 'rating') {
       sorted.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews)
     } else if (sortBy === 'newest') {
-      sorted.sort((a, b) => (b.collection === 'new') - (a.collection === 'new'))
+      sorted.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)))
     }
     return sorted
-  }, [selectedCategory, searchQuery, priceRange, sortBy])
+  }, [selectedCategory, selectedSubcategory, searchQuery, priceRange, sortBy])
 
   const activeCategoryLabel =
     CATEGORY_OPTIONS.find((c) => c.value === selectedCategory)?.label ||
@@ -123,6 +139,7 @@ export default function ProductsPage() {
 
   const hasActiveFilters =
     selectedCategory !== 'all' ||
+    selectedSubcategory !== 'All' ||
     searchQuery.trim() !== '' ||
     priceRange !== 'all' ||
     sortBy !== 'featured'
@@ -163,7 +180,7 @@ export default function ProductsPage() {
               </nav>
 
               <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-golden/40 bg-royal-blue-dark/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-golden backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5" />
+                {/* <Sparkles className="h-3.5 w-3.5" /> */}
                 Full Collection
               </p>
 
@@ -252,25 +269,23 @@ export default function ProductsPage() {
                     cat.value === 'all'
                       ? ALL_PRODUCTS.length
                       : ALL_PRODUCTS.filter((p) => p.category === cat.value)
-                          .length
+                        .length
                   return (
                     <button
                       key={cat.value}
                       type="button"
                       onClick={() => handleCategoryChange(cat.value)}
-                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
-                        isActive
-                          ? 'bg-royal-blue text-white shadow-sm'
-                          : 'bg-light-grey text-royal-blue hover:bg-golden/25'
-                      }`}
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${isActive
+                        ? 'bg-royal-blue text-white shadow-sm'
+                        : 'bg-light-grey text-royal-blue hover:bg-golden/25'
+                        }`}
                     >
                       <span>{cat.label}</span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                          isActive
-                            ? 'bg-golden text-royal-blue'
-                            : 'bg-white text-royal-blue'
-                        }`}
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${isActive
+                          ? 'bg-golden text-royal-blue'
+                          : 'bg-white text-royal-blue'
+                          }`}
                       >
                         {count}
                       </span>
@@ -300,6 +315,45 @@ export default function ProductsPage() {
                 )}
               </div>
             </div>
+
+            {/* Subcategory Variety Pills (shown when a specific category is selected) */}
+            {selectedCategory !== 'all' && subcategoryOptions.length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-4">
+                <span className="mr-1 text-xs font-semibold uppercase tracking-widest text-gray-500">
+                  {activeCategoryLabel} Varieties:
+                </span>
+                {['All', ...subcategoryOptions].map((sub) => {
+                  const isActive = selectedSubcategory === sub
+                  const subCount =
+                    sub === 'All'
+                      ? ALL_PRODUCTS.filter(
+                          (p) => p.category === selectedCategory,
+                        ).length
+                      : ALL_PRODUCTS.filter(
+                          (p) =>
+                            p.category === selectedCategory &&
+                            p.subcategory === sub,
+                        ).length
+                  return (
+                    <button
+                      key={sub}
+                      type="button"
+                      onClick={() => setSelectedSubcategory(sub)}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                        isActive
+                          ? 'border-golden bg-golden/20 text-royal-blue'
+                          : 'border-gray-200 bg-white text-gray-600 hover:border-royal-blue/40 hover:text-royal-blue'
+                      }`}
+                    >
+                      <span>{sub}</span>
+                      <span className="text-[10px] font-bold opacity-75">
+                        ({subCount})
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </div>
         </section>
 

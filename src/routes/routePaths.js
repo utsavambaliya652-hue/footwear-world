@@ -3,16 +3,18 @@ export const ROUTES = {
   HOME: '/',
   ABOUT: '/about',
   PRODUCTS: '/products',
+  CATEGORY_MENS: '/category/mens',
+  CATEGORY_WOMENS: '/category/womens',
+  CATEGORY_KIDS: '/category/kids',
+  CATEGORY_SPORTS: '/category/sports',
+  CATEGORY_SANDALS: '/category/sandals',
   PRODUCT_DETAILS: '/products/:id',
   CONTACT: '/contact',
 
   // Auth
-  LOGIN: '/login',
-  REGISTER: '/register',
   ADMIN_LOGIN: '/admin/login',
 
-  // User Panel (Protected)
-  USER_PROFILE: '/user/profile',
+  // User Panel
   CART: '/cart',
   WISHLIST: '/wishlist',
   CHECKOUT: '/checkout',

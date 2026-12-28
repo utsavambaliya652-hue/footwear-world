@@ -53,7 +53,7 @@ const WHY_CHOOSE_PILLARS = [
     icon: Truck,
     title: 'Seamless Delivery & Care',
     description:
-      'Fast tracked shipping, complimentary delivery over $99, and stress-free 30-day exchanges so every pair fits just right.',
+      'Fast tracked shipping, complimentary delivery over ₹99, and stress-free 30-day exchanges so every pair fits just right.',
   },
 ]
 

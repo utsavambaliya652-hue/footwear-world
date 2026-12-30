@@ -6,13 +6,12 @@ import {
   Heart,
   Menu,
   ShoppingBag,
-  User,
   X,
 } from 'lucide-react'
 import useCart from '../../hooks/useCart'
 import useWishlist from '../../hooks/useWishlist'
-import useAuth from '../../hooks/useAuth'
 import { ROUTES } from '../../routes/routePaths'
+
 
 const NAV_LINKS = [
   { label: 'Home', to: ROUTES.HOME },
@@ -21,12 +20,12 @@ const NAV_LINKS = [
   { label: 'Contact', to: ROUTES.CONTACT },
 ]
 
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { totalItems: cartCount } = useCart()
   const { totalItems: wishlistCount } = useWishlist()
-  const { isAuthenticated, user } = useAuth()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -41,15 +40,6 @@ export default function Navbar() {
         : 'bg-royal-blue'
         }`}
     >
-      {/* Top Announcement Bar */}
-      <div className="border-b border-white/10 bg-royal-blue-dark px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-white/85 sm:text-xs">
-        Free express shipping on orders over{' '}
-        <span className="font-semibold text-golden">$99</span> — Use code{' '}
-        <span className="rounded bg-white/10 px-1.5 py-0.5 font-semibold text-golden">
-          STEP20
-        </span>{' '}
-        for 20% off your first pair
-      </div>
 
       <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
@@ -58,18 +48,12 @@ export default function Navbar() {
           className="group flex items-center gap-2.5 focus:outline-none"
           aria-label="Footwear World Home"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-golden text-royal-blue shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <Footprints className="h-5 w-5" strokeWidth={2.2} />
-          </span>
-          {/* <img src="logo.jpg" alt="logo" className='h-12 w-12 rounded-xl' /> */}
-          {<div className="leading-none">
-            <span className="block font-display text-lg font-bold tracking-wider text-white sm:text-xl">
-              FOOTWEAR
-            </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-golden">
-              World
-            </span>
-          </div>}
+          {/* Brand Logo */}
+          <img
+            src="/images/footwear.jpg"
+            alt="Footwear World Logo"
+            className="mx-auto flex min-h-13 max-w-30 items-center justify-between px-1 sm:px-1 lg:px-1">
+          </img>
         </Link>
 
         {/* Desktop Nav Links */}
@@ -139,14 +123,6 @@ export default function Navbar() {
             )}
           </Link>
 
-          <Link
-            to={isAuthenticated ? ROUTES.USER_PROFILE : ROUTES.LOGIN}
-            className="hidden items-center gap-2 rounded-full bg-golden px-4 py-2 text-sm font-semibold text-royal-blue shadow-sm transition-all duration-200 hover:bg-golden-light hover:shadow-md sm:inline-flex"
-          >
-            <User className="h-4 w-4" />
-            <span>{isAuthenticated ? user?.name || 'Profile' : 'Login'}</span>
-          </Link>
-
           {/* Mobile Menu Toggle */}
           <button
             type="button"
@@ -186,18 +162,10 @@ export default function Navbar() {
                   {link.label}
                 </NavLink>
               ))}
-              <Link
-                to={isAuthenticated ? ROUTES.USER_PROFILE : ROUTES.LOGIN}
-                onClick={() => setMobileOpen(false)}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-golden px-4 py-2.5 text-sm font-semibold text-royal-blue transition-colors hover:bg-golden-light"
-              >
-                <User className="h-4 w-4" />
-                <span>{isAuthenticated ? user?.name || 'Profile' : 'Login'}</span>
-              </Link>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </header >
   )
 }

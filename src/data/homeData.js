@@ -5,7 +5,7 @@ export const CATEGORIES = [
     subtitle: 'Oxfords, Loafers & Sneakers',
     itemCount: 48,
     image: '/images/categories/mens.jpg',
-    to: '/products?category=mens',
+    to: '/category/mens',
   },
   {
     id: 'womens',
@@ -13,7 +13,7 @@ export const CATEGORIES = [
     subtitle: 'Heels, Flats & Elevated Essentials',
     itemCount: 62,
     image: '/images/categories/womens.jpg',
-    to: '/products?category=womens',
+    to: '/category/womens',
   },
   {
     id: 'kids',
@@ -21,15 +21,15 @@ export const CATEGORIES = [
     subtitle: 'Playful, Durable & Cushioned',
     itemCount: 34,
     image: '/images/categories/sd.jpg',
-    to: '/products?category=kids',
+    to: '/category/kids',
   },
   {
-    id: 'sandals',
-    title: 'Sandals',
-    subtitle: 'Artisanal Leather & Comfort Slides',
-    itemCount: 41,
-    image: '/images/categories/sandals.jpg',
-    to: '/products?category=sandals',
+    id: 'sports',
+    title: 'Sports Footwear',
+    subtitle: 'Running, Training & Performance',
+    itemCount: 38,
+    image: '/images/categories/sports.jpg',
+    to: '/category/sports',
   },
 ]
 
@@ -92,8 +92,8 @@ export const NEW_ARRIVALS = [
   {
     id: 'fw-201',
     name: 'CloudStep Knit Runner',
-    category: 'mens',
-    categoryLabel: "Men's",
+    category: 'sports',
+    categoryLabel: 'Sports',
     price: 112.0,
     originalPrice: null,
     rating: 4.8,
@@ -173,8 +173,8 @@ export const BEST_SELLERS = [
   {
     id: 'fw-303',
     name: 'Apex White Court',
-    category: 'mens',
-    categoryLabel: "Men's",
+    category: 'sports',
+    categoryLabel: 'Sports',
     price: 94.0,
     originalPrice: 118.0,
     rating: 4.8,
@@ -243,7 +243,7 @@ export const WHY_CHOOSE_US = [
     icon: 'Truck',
     title: 'Fast Delivery',
     description:
-      'Swift, tracked express shipping nationwide, with complimentary delivery on every order above $99.',
+      'Swift, tracked express shipping nationwide, with complimentary delivery on every order above ₹99.',
   },
   {
     id: 'returns',
@@ -284,5 +284,35 @@ export const CUSTOMER_REVIEWS = [
     product: 'Solstice Leather Sandal',
     comment:
       'Superb leather quality and a contoured footbed that molds right to your foot. My kids love their Spark Junior sneakers too — Footwear World is our go-to.',
+  },
+  {
+    id: 'rev-4',
+    name: 'Ananya Mehta',
+    role: 'Verified Buyer · Mumbai',
+    initials: 'AM',
+    rating: 5,
+    product: 'Velvet Muse Loafer',
+    comment:
+      'The midnight blue suede feels wonderfully soft and the gold buckle adds just the right touch of elegance. Easily my most complimented pair at work.',
+  },
+  {
+    id: 'rev-5',
+    name: 'Rohan Patel',
+    role: 'Verified Buyer · Ahmedabad',
+    initials: 'RP',
+    rating: 5,
+    product: 'CloudStep Knit Runner',
+    comment:
+      'Ultra-lightweight and breathable even after hours of walking. Great cushioning, true-to-size fit, and remarkably fast doorstep delivery.',
+  },
+  {
+    id: 'rev-6',
+    name: 'Sophia Rivera',
+    role: 'Verified Buyer · Seattle',
+    initials: 'SR',
+    rating: 5,
+    product: 'Monarch Chelsea Boot',
+    comment:
+      'Built like boots twice the price. The suede texture, solid stitching, and effortless comfort make them my everyday staple all season long.',
   },
 ]

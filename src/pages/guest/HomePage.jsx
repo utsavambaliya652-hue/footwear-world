@@ -1,15 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
+  Pause,
+  Play,
   Quote,
   RotateCcw,
   ShieldCheck,
-  Sparkles,
+  // Sparkles,
   Star,
   Tag,
   Truck,
@@ -18,6 +22,7 @@ import Navbar from '../../components/layout/Navbar'
 import Footer from '../../components/layout/Footer'
 import SectionHeading from '../../components/common/SectionHeading'
 import ProductCard from '../../components/product/ProductCard'
+import OfferBar from "../../components/layout/OfferBar";
 import {
   BEST_SELLERS,
   CATEGORIES,
@@ -38,6 +43,79 @@ const BENEFIT_ICONS = {
 
 export default function HomePage() {
   const [copiedCode, setCopiedCode] = useState(null)
+  const [trackIndex, setTrackIndex] = useState(0)
+  const [isTransitioning, setIsTransitioning] = useState(true)
+  const [isSliderPaused, setIsSliderPaused] = useState(false)
+  const [visibleReviews, setVisibleReviews] = useState(() => {
+    if (typeof window === 'undefined') return 3
+    if (window.innerWidth >= 1024) return 3
+    if (window.innerWidth >= 768) return 2
+    return 1
+  })
+
+  const totalReviews = CUSTOMER_REVIEWS.length
+  const activeDot = trackIndex % totalReviews
+  const extendedReviews = [
+    ...CUSTOMER_REVIEWS,
+    ...CUSTOMER_REVIEWS.slice(0, visibleReviews),
+  ]
+
+  useEffect(() => {
+    const updateVisible = () => {
+      if (window.innerWidth >= 1024) {
+        setVisibleReviews(3)
+      } else if (window.innerWidth >= 768) {
+        setVisibleReviews(2)
+      } else {
+        setVisibleReviews(1)
+      }
+    }
+    window.addEventListener('resize', updateVisible)
+    return () => window.removeEventListener('resize', updateVisible)
+  }, [])
+
+  useEffect(() => {
+    if (isSliderPaused || totalReviews <= 1) return undefined
+    const timer = window.setInterval(() => {
+      setIsTransitioning(true)
+      setTrackIndex((prev) => (prev >= totalReviews ? 1 : prev + 1))
+    }, 3000)
+    return () => window.clearInterval(timer)
+  }, [isSliderPaused, totalReviews])
+
+  const handleTrackTransitionEnd = (e) => {
+    if (e.target !== e.currentTarget) return
+    if (trackIndex >= totalReviews) {
+      setIsTransitioning(false)
+      setTrackIndex(0)
+    }
+  }
+
+  const handlePrevReview = () => {
+    if (trackIndex === 0) {
+      setIsTransitioning(false)
+      setTrackIndex(totalReviews)
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          setIsTransitioning(true)
+          setTrackIndex(totalReviews - 1)
+        })
+      })
+      return
+    }
+    setIsTransitioning(true)
+    setTrackIndex((prev) => prev - 1)
+  }
+
+  const handleNextReview = () => {
+    setIsTransitioning(true)
+    setTrackIndex((prev) => (prev >= totalReviews ? 1 : prev + 1))
+  }
+
+  const handleDotClick = (idx) => {
+    setIsTransitioning(true)
+    setTrackIndex(idx)
+  }
 
   const handleCopyCode = (code) => {
     if (navigator.clipboard?.writeText) {
@@ -50,6 +128,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-light-grey text-dark-black">
       {/* SECTION 1: Navbar */}
+      <OfferBar />
       <Navbar />
 
       <main className="flex-1">
@@ -72,7 +151,7 @@ export default function HomePage() {
                 transition={{ duration: 0.5 }}
                 className="mb-5 inline-flex items-center gap-2 rounded-full border border-golden/40 bg-royal-blue-dark/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-golden backdrop-blur-sm"
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                {/* <Sparkles className="h-3.5 w-3.5" /> */}
                 <span>New Season Collection</span>
               </motion.div>
 
@@ -168,12 +247,13 @@ export default function HomePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  className="h-full"
                 >
                   <Link
                     to={category.to}
-                    className="group block overflow-hidden rounded-2xl border border-gray-200/80 bg-light-grey shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-golden/60 hover:shadow-xl hover:shadow-royal-blue/10"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-light-grey shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-golden/60 hover:shadow-xl hover:shadow-royal-blue/10"
                   >
-                    <div className="relative aspect-square overflow-hidden bg-light-grey">
+                    <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-light-grey">
                       <img
                         src={category.image}
                         alt={category.title}
@@ -184,16 +264,16 @@ export default function HomePage() {
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
-                    <div className="bg-white p-5">
+                    <div className="flex flex-1 flex-col justify-between bg-white p-4 xl:p-5">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-display text-xl font-bold text-royal-blue transition-colors group-hover:text-golden-dark">
+                        <h3 className="min-w-0 truncate whitespace-nowrap font-display text-base font-bold leading-snug text-royal-blue transition-colors group-hover:text-golden-dark xl:text-[18px]">
                           {category.title}
                         </h3>
-                        <span className="rounded-full bg-light-grey px-2.5 py-0.5 text-[11px] font-semibold text-royal-blue">
+                        <span className="shrink-0 whitespace-nowrap rounded-full bg-light-grey px-2.5 py-0.5 text-[11px] font-semibold text-royal-blue">
                           {category.itemCount} styles
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1.5 truncate text-xs text-gray-500">
                         {category.subtitle}
                       </p>
                     </div>
@@ -382,59 +462,178 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 9: Customer Reviews */}
-        <section id="reviews" className="bg-light-grey py-16 sm:py-20">
+        {/* SECTION 9: Customer Reviews (Auto-Rotating Slider) */}
+        <section id="reviews" className="bg-[#F4F5F9] py-16 sm:py-22">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionHeading
-              eyebrow="Verified Voices"
-              title="Customer Reviews"
-              subtitle="See why discerning shoppers trust Footwear World for comfort that never compromises on style."
-              align="center"
-            />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              className="mx-auto mb-12 max-w-2xl text-center"
+            >
+              <p className="mb-2.5 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#D6AD55]">
+                <span className="h-px w-7 bg-[#D6AD55]" />
+                <span>VERIFIED VOICES</span>
+                <span className="h-px w-7 bg-[#D6AD55]" />
+              </p>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-[#192F50] sm:text-4xl">
+                Customer Reviews
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
+                See why discerning shoppers trust Footwear World for comfort that never compromises on style.
+              </p>
+            </motion.div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {CUSTOMER_REVIEWS.map((review, idx) => (
-                <motion.article
-                  key={review.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, delay: idx * 0.1 }}
-                  className="flex flex-col rounded-2xl border border-gray-200/80 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-golden/50 hover:shadow-lg"
+            <div className="relative">
+              {/* Slider Controls Row */}
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2 text-xs font-medium text-gray-500">
+                  <button
+                    type="button"
+                    onClick={() => setIsSliderPaused((prev) => !prev)}
+                    aria-label={isSliderPaused ? 'Resume auto slider' : 'Pause auto slider'}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D6AD55]/45 bg-white text-[#192F50] shadow-sm transition-colors hover:border-[#D6AD55] hover:bg-[#192F50] hover:text-[#D6AD55]"
+                  >
+                    {isSliderPaused ? (
+                      <Play className="h-3.5 w-3.5" />
+                    ) : (
+                      <Pause className="h-3.5 w-3.5" />
+                    )}
+                  </button>
+                  <span>
+                    {isSliderPaused ? 'Paused' : 'Auto-rotating'} ·{' '}
+                    <strong className="text-[#192F50]">
+                      {activeDot + 1} / {totalReviews}
+                    </strong>
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePrevReview}
+                    aria-label="Previous review"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D6AD55]/45 bg-white text-[#192F50] shadow-sm transition-all duration-200 hover:border-[#D6AD55] hover:bg-[#192F50] hover:text-[#D6AD55]"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextReview}
+                    aria-label="Next review"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D6AD55]/45 bg-white text-[#192F50] shadow-sm transition-all duration-200 hover:border-[#D6AD55] hover:bg-[#192F50] hover:text-[#D6AD55]"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Smooth Progress Bar */}
+              <div className="mb-5 h-1 w-full overflow-hidden rounded-full bg-[#D6AD55]/20">
+                {!isSliderPaused && (
+                  <motion.div
+                    key={trackIndex}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 3, ease: 'linear' }}
+                    style={{ transformOrigin: 'left' }}
+                    className="h-full w-full bg-[#D6AD55]"
+                  />
+                )}
+              </div>
+
+              {/* Real Sliding Horizontal Carousel Track */}
+              <div className="-mx-3 overflow-hidden py-3">
+                <div
+                  onTransitionEnd={handleTrackTransitionEnd}
+                  style={{
+                    transform: `translate3d(-${(trackIndex * 100) / visibleReviews}%, 0, 0)`,
+                    transition: isTransitioning
+                      ? 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)'
+                      : 'none',
+                  }}
+                  className="flex will-change-transform"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1">
-                      {Array.from({ length: review.rating }).map((_, starIdx) => (
-                        <Star
-                          key={starIdx}
-                          className="h-4 w-4 fill-golden text-golden"
+                  {extendedReviews.map((review, idx) => (
+                    <div
+                      key={`${review.id}-${idx}`}
+                      style={{ width: `${100 / visibleReviews}%` }}
+                      className="shrink-0 px-3"
+                    >
+                      <article className="group relative flex h-full flex-col overflow-hidden rounded-[18px] border border-[#D6AD55]/35 bg-white p-7 shadow-[0_10px_30px_rgba(25,47,80,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D6AD55] hover:shadow-[0_16px_38px_rgba(25,47,80,0.12)] sm:p-8">
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#D6AD55]/30 via-[#D6AD55] to-[#D6AD55]/30 opacity-75 transition-opacity duration-300 group-hover:opacity-100"
                         />
-                      ))}
-                    </div>
-                    <Quote className="h-6 w-6 text-golden/40" />
-                  </div>
 
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-gray-700">
-                    &ldquo;{review.comment}&rdquo;
-                  </p>
+                        <div className="flex items-center justify-between gap-3">
+                          <div
+                            className="flex items-center gap-1"
+                            aria-label={`${review.rating} out of 5 stars`}
+                          >
+                            {Array.from({ length: review.rating }).map((_, starIdx) => (
+                              <Star
+                                key={starIdx}
+                                className="h-4.5 w-4.5 fill-[#D6AD55] text-[#D6AD55]"
+                              />
+                            ))}
+                          </div>
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D6AD55]/12 text-[#D6AD55] transition-colors duration-300 group-hover:bg-[#D6AD55]/20">
+                            <Quote className="h-5 w-5" />
+                          </span>
+                        </div>
 
-                  <p className="mt-4 text-xs font-semibold text-golden-dark">
-                    Purchased: {review.product}
-                  </p>
+                        <p className="mt-5 flex-1 text-sm leading-relaxed text-gray-700 sm:text-[15px]">
+                          &ldquo;{review.comment}&rdquo;
+                        </p>
 
-                  <div className="mt-5 flex items-center gap-3 border-t border-gray-100 pt-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-royal-blue text-sm font-bold text-golden">
-                      {review.initials}
+                        <p className="mt-5 inline-flex w-fit items-center rounded-full border border-[#D6AD55]/35 bg-[#D6AD55]/10 px-3 py-1 text-xs font-semibold text-[#192F50]">
+                          Purchased:{' '}
+                          <span className="ml-1 text-[#B08832]">{review.product}</span>
+                        </p>
+
+                        <div className="mt-5 flex items-center gap-3.5 border-t border-[#D6AD55]/25 pt-5">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#192F50] text-sm font-bold text-[#D6AD55] ring-2 ring-[#D6AD55]/45">
+                            {review.initials}
+                          </div>
+                          <div>
+                            <p className="text-sm font-bold text-[#192F50]">
+                              {review.name}
+                            </p>
+                            <p className="text-xs text-gray-500">{review.role}</p>
+                          </div>
+                        </div>
+                      </article>
                     </div>
-                    <div>
-                      <p className="text-sm font-bold text-royal-blue">
-                        {review.name}
-                      </p>
-                      <p className="text-xs text-gray-500">{review.role}</p>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
+                  ))}
+                </div>
+              </div>
+
+              {/* Pagination Dots */}
+              <div
+                className="mt-7 flex items-center justify-center gap-2"
+                role="tablist"
+                aria-label="Customer review slides"
+              >
+                {CUSTOMER_REVIEWS.map((review, idx) => {
+                  const isActive = idx === activeDot
+                  return (
+                    <button
+                      key={review.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Show review by ${review.name}`}
+                      onClick={() => handleDotClick(idx)}
+                      className={`h-2.5 rounded-full transition-all duration-300 ${isActive
+                        ? 'w-8 bg-[#192F50]'
+                        : 'w-2.5 bg-[#D6AD55]/45 hover:bg-[#D6AD55]'
+                        }`}
+                    />
+                  )
+                })}
+              </div>
             </div>
           </div>
         </section>

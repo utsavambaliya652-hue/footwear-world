@@ -45,13 +45,12 @@ export default function ProductCard({ product, index = 0 }) {
         {/* Badge */}
         {product.badge && (
           <span
-            className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide shadow-sm ${
-              product.badge === 'Best Seller'
+            className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide shadow-sm ${product.badge === 'Best Seller'
                 ? 'bg-golden text-royal-blue'
                 : product.badge === 'New'
                   ? 'bg-royal-blue text-white'
                   : 'bg-white text-royal-blue'
-            }`}
+              }`}
           >
             {product.badge}
           </span>
@@ -62,11 +61,10 @@ export default function ProductCard({ product, index = 0 }) {
           type="button"
           onClick={() => toggleWishlist(product)}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full shadow-sm backdrop-blur-sm transition-all duration-200 ${
-            wishlisted
+          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full shadow-sm backdrop-blur-sm transition-all duration-200 ${wishlisted
               ? 'bg-royal-blue text-golden'
               : 'bg-white/90 text-royal-blue hover:bg-royal-blue hover:text-white'
-          }`}
+            }`}
         >
           <Heart className={`h-4 w-4 ${wishlisted ? 'fill-golden' : ''}`} />
         </button>
@@ -110,11 +108,10 @@ export default function ProductCard({ product, index = 0 }) {
           <button
             type="button"
             onClick={handleAddToCart}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-200 ${
-              added
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-200 ${added
                 ? 'bg-emerald-600 text-white'
                 : 'bg-royal-blue text-white hover:bg-golden hover:text-royal-blue'
-            }`}
+              }`}
           >
             {added ? (
               <>
@@ -124,7 +121,7 @@ export default function ProductCard({ product, index = 0 }) {
             ) : (
               <>
                 <ShoppingBag className="h-3.5 w-3.5" />
-                Add to Cart
+                Cart
               </>
             )}
           </button>

@@ -7,14 +7,14 @@ const QUICK_LINKS = [
   { label: 'About Us', to: ROUTES.ABOUT },
   { label: 'All Products', to: ROUTES.PRODUCTS },
   { label: 'Contact Us', to: ROUTES.CONTACT },
-  { label: 'Login / Register', to: ROUTES.LOGIN },
 ]
 
 const CATEGORIES = [
-  { label: "Men's Footwear", to: `${ROUTES.PRODUCTS}?category=mens` },
-  { label: "Women's Footwear", to: `${ROUTES.PRODUCTS}?category=womens` },
-  { label: 'Kids Footwear', to: `${ROUTES.PRODUCTS}?category=kids` },
-  { label: 'Sandals & Slides', to: `${ROUTES.PRODUCTS}?category=sandals` },
+  { label: "Men's Footwear", to: ROUTES.CATEGORY_MENS },
+  { label: "Women's Footwear", to: ROUTES.CATEGORY_WOMENS },
+  { label: 'Kids Footwear', to: ROUTES.CATEGORY_KIDS },
+  { label: 'Sports Footwear', to: ROUTES.CATEGORY_SPORTS },
+  { label: 'Sandals', to: ROUTES.CATEGORY_SANDALS },
 ]
 
 function InstagramIcon({ className }) {
@@ -103,17 +103,11 @@ export default function Footer() {
           {/* Brand About */}
           <div>
             <Link to={ROUTES.HOME} className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-golden text-royal-blue">
-                <Footprints className="h-5 w-5" strokeWidth={2.2} />
-              </span>
-              <div className="leading-none">
-                <span className="block font-display text-lg font-bold tracking-wider text-white">
-                  FOOTWEAR
-                </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-golden">
-                  World
-                </span>
-              </div>
+              <img
+                src="/images/footwear.jpg"
+                className="mx-auto flex min-h-20 max-w-30 items-center justify-between px-1 sm:px-1 lg:px-1">
+              </img>
+
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-white/75">
               Crafting timeless comfort and elevated everyday style. From tailored
@@ -185,24 +179,24 @@ export default function Footer() {
             <ul className="mt-4 space-y-3.5 text-sm text-white/75">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-golden" />
-                <span>420 Regent Avenue, Fashion District, New York, NY 10018</span>
+                <span> 18, Footwear-World, Amroli, Surat-394107, Gujarat, India</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-golden" />
                 <a
-                  href="tel:+12125550194"
+                  href="tel:+91 98765 43210"
                   className="transition-colors hover:text-golden"
                 >
-                  +1 (212) 555-0194
+                  +91 98765 43210
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-golden" />
                 <a
-                  href="mailto:support@footwearworld.com"
+                  href="mailto:footwearworld@gmail.com"
                   className="transition-colors hover:text-golden"
                 >
-                  support@footwearworld.com
+                  footwearworld@gmail.com
                 </a>
               </li>
             </ul>

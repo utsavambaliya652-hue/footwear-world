@@ -53,7 +53,7 @@ const WHY_CHOOSE_PILLARS = [
     icon: Truck,
     title: 'Seamless Delivery & Care',
     description:
-      'Fast tracked shipping, complimentary delivery over $99, and stress-free 30-day exchanges so every pair fits just right.',
+      'Fast tracked shipping, complimentary delivery over ₹99, and stress-free 30-day exchanges so every pair fits just right.',
   },
 ]
 
@@ -112,7 +112,6 @@ export default function AboutPage() {
               </nav>
 
               <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-golden/40 bg-royal-blue-dark/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-golden backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5" />
                 Our Story
               </p>
 
@@ -373,12 +372,13 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  className="h-full"
                 >
                   <Link
                     to={category.to}
-                    className="group block overflow-hidden rounded-2xl border border-gray-200/80 bg-light-grey shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-golden/60 hover:shadow-xl hover:shadow-royal-blue/10"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-light-grey shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-golden/60 hover:shadow-xl hover:shadow-royal-blue/10"
                   >
-                    <div className="relative aspect-square overflow-hidden bg-light-grey">
+                    <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-light-grey">
                       <img
                         src={category.image}
                         alt={category.title}
@@ -389,16 +389,16 @@ export default function AboutPage() {
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
-                    <div className="bg-white p-5">
+                    <div className="flex flex-1 flex-col justify-between bg-white p-4 xl:p-5">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-display text-xl font-bold text-royal-blue transition-colors group-hover:text-golden-dark">
+                        <h3 className="min-w-0 truncate whitespace-nowrap font-display text-base font-bold leading-snug text-royal-blue transition-colors group-hover:text-golden-dark xl:text-[18px]">
                           {category.title}
                         </h3>
-                        <span className="rounded-full bg-light-grey px-2.5 py-0.5 text-[11px] font-semibold text-royal-blue">
+                        <span className="shrink-0 whitespace-nowrap rounded-full bg-light-grey px-2.5 py-0.5 text-[11px] font-semibold text-royal-blue">
                           {category.itemCount} styles
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1.5 truncate text-xs text-gray-500">
                         {category.subtitle}
                       </p>
                     </div>
